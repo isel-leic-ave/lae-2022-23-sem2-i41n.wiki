@@ -1,1 +1,30 @@
-Welcome to the lae-2022-23-sem2-i41n wiki!
+# Languages and Managed Runtimes 2023 Summer
+
+* [Slack](https://iselleiclae20-otl5211.slack.com/) - Join the channel of your classroom (e.g. #i41n-miguel)
+* [Lessons](lessons)
+* [Evaluation _em português_](evaluation)
+* [Bibliography and Tools](bibliography)
+* [Homeworks](homework)
+* Workouts, i.e. [jsonaif](https://github.com/isel-leic-ave/autorouter)
+
+***
+
+### Program outline in 3 parts
+
+1. Programming with Type:
+   * [Java Type System](https://www.oreilly.com/library/view/java-in-a/9781492037248/ch04.html#:~:text=The%20Java%20type%20system%20involves,by%20javac%20or%20the%20JVM.)
+   * [Java Types, Values, and Variables](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html)
+   * [Java Conversions and Contexts](https://docs.oracle.com/javase/specs/jls/se19/html/jls-5.html)
+   * [Java Reflection API](https://docs.oracle.com/javase/tutorial/reflect/index.html)
+   * [Java Annotations](https://docs.oracle.com/javase/8/docs/technotes/guides/language/annotations.html)
+1. Metaprogramming and Benchmarking:
+   * JVM Type System;
+   * [JMH](https://github.com/openjdk/jmh) - Java Microbenchmark Harness
+   * [Cojen Maker](https://github.com/cojen/Maker)
+1. Generic methods and Lazy evaluation:
+   * Iterators versus [Sequences](https://kotlinlang.org/docs/sequences.html) (`yield` operator);
+   * Generics and Reified type parameters.
+
+### Bibliography
+
+[The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition), Benjamin Evans, Jason Clark, and Martijn Verburg, 2022, ISBN 9781617298875
