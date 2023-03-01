@@ -5,7 +5,7 @@
 * [Evaluation _em português_](evaluation)
 * [Bibliography and Tools](bibliography)
 * [Homeworks](homework)
-* Workouts, i.e. [jsonaif](https://github.com/isel-leic-ave/autorouter)
+* Workouts, i.e. [autorouter](https://github.com/isel-leic-ave/autorouter)
 
 ***
 
@@ -21,6 +21,7 @@
    * JVM Type System;
    * [JMH](https://github.com/openjdk/jmh) - Java Microbenchmark Harness
    * [Cojen Maker](https://github.com/cojen/Maker)
+   * Garbage Collector
 1. Generic methods and Lazy evaluation:
    * Iterators versus [Sequences](https://kotlinlang.org/docs/sequences.html) (`yield` operator);
    * Generics and Reified type parameters.
