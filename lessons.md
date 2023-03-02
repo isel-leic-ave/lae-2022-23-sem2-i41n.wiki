@@ -23,6 +23,9 @@
 * Examples of languages targeting Node: JavaScript, TypeScript, Kotlin.
 * Java syntax similar to C and C++.
 * Distinguish between Programming Language `<versus>` VM
+
+## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System</a>
+
 * Managed Runtime:
   * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecodes)
   * Portability - Compile once and run everywhere.
@@ -34,9 +37,7 @@
 * Interoperability Java <> Kotlin supported by JVM.
 * Using `javap -c -p Point.class` to inspect metadata and bytecodes definition of data class `Point`
   * Kotlin properties  `x`, `y` and `module` map to methods `getX()`, `getY()` and `getModule()`.
-
-## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System</a>
-
+***
 * **Type System** - Set of rules and principles that specify how types are defined and behave.
 * **Types** are defined through **Classes** or **Interfaces**
   * On JVM types are defined through Classes.
