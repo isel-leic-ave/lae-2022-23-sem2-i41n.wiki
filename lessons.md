@@ -35,7 +35,9 @@
   * ClassLoader and CLASSPATH - dynamic and lazy load.
 * [CLASSPATH](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html)
 * Interoperability Java <> Kotlin supported by JVM.
-* Using `javap -c -p Point.class` to inspect metadata and bytecodes definition of data class `Point`
+* Using `javap -p Point.class` to inspect metadata
+* Using `javap -c -p Point.class` to inspect metadata and bytecodes.
+* Definition of data class `Point`
   * Kotlin properties  `x`, `y` and `module` map to methods `getX()`, `getY()` and `getModule()`.
 ***
 * **Type System** - Set of rules and principles that specify how types are defined and behave.
@@ -79,7 +81,8 @@
     * Different _builds_ for different architectures
     * **Structural** modifications (new _header_) `=>` compilation + link
     * **Behavioral** modifications `=>` link
-* Demo with an **unmanaged** `App` using a `Point`.
+* Demo with an **unmanaged** `App` using a `Point`. 
+  * _Static compilation_ (`gcc -c`) and _static link_ (`gcc`)
 * Demo with a **managed** `App` using a `Point`.
   * **Jitter** (just-in-time compiler) - compiles IR to native code (e.g. x86, amd64, ppc) at runtime
   * **Dynamic link** - `Point.class` on `App` compilation + link at runtime.
