@@ -1,6 +1,6 @@
 **Lessons:**
 * _01-03-2022_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _03-03-2022_ - [Lesson 02 - Kotlin and the Java Type System, Components and Metadata](#aula-02)
+* _03-03-2022_ - [Lesson 02 - Java Type System, Components and Metadata](#aula-02)
 * _..-03-2022_ - [Lesson 04 - Programming with Metadata](#aula-04)
 
 ---
@@ -23,7 +23,7 @@
 * Java syntax similar to C and C++.
 * Distinguish between Programming Language `<versus>` VM
 
-## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System, Components and Metadata</a>
+## <a name="aula-02">Lesson 02 - Java Type System, Components and Metadata</a>
 
 * **Type System** - Set of rules and principles that specify how types are defined and behave.
 * Module `.class`for each `class` definition
@@ -68,6 +68,6 @@
   * ClassLoader and CLASSPATH - dynamic and lazy load.
 
 
-## <a name="aula-03">Lesson 03 -  Managed <vs> Unmanaged</a>
+## <a name="aula-03">Lesson 03 -  Managed _versus_ Unmanaged</a>
 
 ## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
