@@ -6,4 +6,9 @@ Use `javap -c AppKt` to analyze the resulting bytecode of `AppKt.class` of `less
 
 Implement a java class `Date` that satisfies the execution of `AppKt`.
 
-## Homework 02 - ...
+## Homework 02 - Java static members (_8-3-2023_)
+
+Use `javap -c Person.class` to analyze the resulting bytecode of `Person.class` of `lesson03-static-members`
+and complete `App.java` to access the count method of Person type.
+
+Then, implement in java an equivalent class `Person.java` and remove the latter `Person.kt`
