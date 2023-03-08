@@ -23,7 +23,7 @@
 * Java syntax similar to C and C++.
 * Distinguish between Programming Language `<versus>` VM
 
-## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System</a>
+## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System, Components and Metadata</a>
 
 * **Type System** - Set of rules and principles that specify how types are defined and behave.
 * Module `.class`for each `class` definition
@@ -66,5 +66,8 @@
   * Safety - NO invalid memory accesses
   * GC - Garbage Collector.
   * ClassLoader and CLASSPATH - dynamic and lazy load.
+
+
+## <a name="aula-03">Lesson 03 -  Managed <vs> Unmanaged</a>
 
 ## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
