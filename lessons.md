@@ -1,7 +1,6 @@
 **Lessons:**
 * _01-03-2022_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _..-03-2022_ - [Lesson 02 - Kotlin and the Java Type System](#aula-02)
-* _..-03-2022_ - [Lesson 03 - Components and Metadata](#aula-03)
+* _03-03-2022_ - [Lesson 02 - Kotlin and the Java Type System, Components and Metadata](#aula-02)
 * _..-03-2022_ - [Lesson 04 - Programming with Metadata](#aula-04)
 
 ---
@@ -26,40 +25,27 @@
 
 ## <a name="aula-02">Lesson 02 - Kotlin and the Java Type System</a>
 
-* Managed Runtime:
-  * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecodes)
-  * Portability - Compile once and run everywhere.
-  * Jitter - Just-in-time compiler
-  * Safety - NO invalid memory accesses
-  * GC - Garbage Collector.
-  * ClassLoader and CLASSPATH - dynamic and lazy load.
-* [CLASSPATH](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html)
-* Interoperability Java <> Kotlin supported by JVM.
-* Using `javap -p Point.class` to inspect metadata
-* Using `javap -c -p Point.class` to inspect metadata and bytecodes.
-* Definition of data class `Point`
-  * Kotlin properties  `x`, `y` and `module` map to methods `getX()`, `getY()` and `getModule()`.
-***
 * **Type System** - Set of rules and principles that specify how types are defined and behave.
-* **Types** are defined through **Classes** or **Interfaces**
-  * On JVM types are defined through Classes.
-* Classes have **Members**.
-* **Members** in JVM may be **Fields** or **Functions** (aka as _methods_).
-* **Members** in Kotlin may be **Properties** or **Functions**.
-* There are NO **Properties** at JVM level.
+* Module `.class`for each `class` definition
+* [CLASSPATH](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html)
+  * e.g. `-cp .` - local folder
+  * e.g. `-cp .:JetBrains/IntelliJIdea2022.2/plugins/Kotlin/lib/*` 
+  * (for windows use `;` rather than `:`)
+* Class have **Members**
+* **Members** may be: _Fields_, _Constructors_ or _Methods_.
+* Constructor is a function with name `"<init>"` returning `void`.
+* Using `javap -p Student.class` to inspect metadata
+* Using `javap -c -p AppKt.class` to inspect metadata and bytecodes definition of data class `Point`
+* Analyzing kotin properties in Java.
+* **There are NO properties in Java Type System**.
 * A Kotlin property may generate: 
   * Backing field -- accessed with `getfield` bytecode.
   * Getter, i.e. function `get...` -- called with `invoke...` bytecode.
   * Setter, i.e. function `set...` (if defined with `var`).
 * Kotlin `val` `<=>` Java `final`.
-* `Any` `<=>` Java `Object`, which is the base class of all classes.
-* Implicit call to base constructor `...: Any()`:
-  * bytecodes: `invokespecial Object.<init>()`
-* `new` in Java and `new` in _bytecodes_.
-* `new` is implicit in Kotlin.
-
-## <a name="aula-03">Lesson 03 - Components and Metadata</a>
-
+* **FIELDS** => MEM
+* bytecode `invokevirtual` to call e.g. `getNr()` and `print()`
+***
 * **Component** - Reusable software unit, with:
   * IR - code in _intermediate representation_ (e.g. bytecodes, IL, other)
   * Metadata - auto description
@@ -72,31 +58,13 @@
 * Developer roles:
   * Provider - provides a component with a well-known API (e.g. `Point`)
   * Client - uses the component from a provider to build an Application, or another component (e.g. `App`).
-* **Unmanaged** `<versus>` **Managed**
-* Static `<versus>` Dynamic link
-***
-* Building **unmanaged** components with static link:
-    * NOT a unit, but two parts instead: _header_ + _obj_
-    * Need of a header file that describes the component content
-    * Different _builds_ for different architectures
-    * **Structural** modifications (new _header_) `=>` compilation + link
-    * **Behavioral** modifications `=>` link
-* Demo with an **unmanaged** `App` using a `Point`. 
-  * _Static compilation_ (`gcc -c`) and _static link_ (`gcc`)
-* Demo with a **managed** `App` using a `Point`.
-  * **Jitter** (just-in-time compiler) - compiles IR to native code (e.g. x86, amd64, ppc) at runtime
-  * **Dynamic link** - `Point.class` on `App` compilation + link at runtime.
-  * **Lazy Load** - `Point.class` is loaded only when needed 
+* Managed Runtime:
+  * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecodes)
+  * Interoperability supported at bytecode and metadata level e.g. Java <> Kotlin 
+  * Portability - Compile once and run everywhere with VM, e.g. JRE.
+  * Jitter - Just-in-time compiler
+  * Safety - NO invalid memory accesses
+  * GC - Garbage Collector.
+  * ClassLoader and CLASSPATH - dynamic and lazy load.
 
 ## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
-
-* **Reflection**  _object oriented_ API for _metadata_
-* Java Reflection API (`java.lang.reflect`): `Class`, `Member`, `Method` and `Field`.
-***
-* `KClass` is representing a type in Kotlin, whereas `Class` is representing a type in JVM.
-* `KClass` `--- .java --->` `Class`
-* `Class` `---- .kotlin --->` `KClass`
-* `ClassLoader` and `URLClassLoader`
-* `loadClass(): Class`
-* `Closeable` interface and Kotlin extension `use()`
-
