@@ -1,8 +1,9 @@
 **Lessons:**
 * _01-03-2022_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
 * _03-03-2022_ - [Lesson 02 - Java Type System, Components and Metadata](#aula-02)
-* _..-03-2022_ - [Lesson 04 - Programming with Metadata](#aula-04)
-
+* _08-03-2022_ - [Lesson 03 - Kotlin to JVM](#aula-03)
+* _08-03-2022_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
+* _..-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 ---
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
@@ -67,7 +68,18 @@
   * GC - Garbage Collector.
   * ClassLoader and CLASSPATH - dynamic and lazy load.
 
+## <a name="aula-03">Lesson 03 -  Kotlin to JVM</a>
 
-## <a name="aula-03">Lesson 03 -  Managed _versus_ Unmanaged</a>
+* Homework 01 resolution
+* [Java Type descriptors](https://docs.oracle.com/javase/specs/jvms/se10/html/jvms-4.html#jvms-4.3.2)
+* [Java access control](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html)
+* Immutability through `final` fields equivalent to kotlin `val`
+* [Virtual](https://en.wikipedia.org/wiki/Virtual_function) and _non-virtual_ methods (Kotlin `open` _versus_ Java `final` )
+* Optional `@Override` annotation in Java equivalent to kotlin keyword `override`
+* Java `static` members
+* Translating kotlin companion objects to Java
+* Translating kotlin extensions to Java
 
-## <a name="aula-04">Lesson 04 -  Programming with Metadata</a>
+## <a name="aula-04">Lesson 04 -  Managed _versus_ Unmanaged</a>
+
+## <a name="aula-05">Lesson 05 -  Programming with Metadata</a>
