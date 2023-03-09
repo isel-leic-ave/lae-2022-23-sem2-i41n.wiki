@@ -6,6 +6,15 @@
 * _..-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 ---
 
+
+**Bibliography** - 
+[The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition):
+* 1.1 - The language and the platform
+* 1.2 - The new Java release model
+* 4.1 - Class loading and class objects
+* 4.2 - Class loaders
+* 4.3 - Examining class files
+
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
 * Bibliography and Lecturing methodology: github and slack.
