@@ -12,3 +12,18 @@ Use `javap -c Person.class` to analyze the resulting bytecode of `Person.class` 
 and complete `App.java` to access the count method of Person type.
 
 Then, implement in java an equivalent class `Person.java` and remove the latter `Person.kt`
+
+## Homework 03 - Reflection (_11-3-2023_)
+
+Analyze the program `lesson05-reflect/App.java` and check the output of its execution with the next 
+command (update it according to the location of your Kotlin folder):
+
+* Linux/Mac: `java -cp '.:/Users/miguelgamboa/Library/Application Support/JetBrains/IntelliJIdea2022.2/plugins/Kotlin/kotlinc/lib/*' App`
+* Windows: `java -cp ".;C:\Program Files\JetBrains\IntelliJ IDEA 2021.3.3\plugins\Kotlin\lib\*" App`
+
+Implement an utility function `Object printCallParameterlessMethod(Appendable out, Class<?> receiverClass, Method m)` that 
+prints the result of invoking the given method `m`. 
+**NOTICE** you should create and pass an instance of `receiverClass` for instance methods.
+
+Change the method  `printMethods(Appendable out, Class<?> clazz)` to call your `printCallParameterlessMethod` for
+every parameterless method with return type different of `void.class`.
