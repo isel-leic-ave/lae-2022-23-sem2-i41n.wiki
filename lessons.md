@@ -3,7 +3,7 @@
 * _03-03-2022_ - [Lesson 02 - Java Type System, Components and Metadata](#aula-02)
 * _08-03-2022_ - [Lesson 03 - Kotlin to JVM](#aula-03)
 * _08-03-2022_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
-* _..-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
+* _10-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 ---
 
 
@@ -14,6 +14,7 @@
 * 4.1 - Class loading and class objects
 * 4.2 - Class loaders
 * 4.3 - Examining class files
+* 4.5 - Reflection
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
@@ -91,4 +92,69 @@
 
 ## <a name="aula-04">Lesson 04 -  Managed _versus_ Unmanaged</a>
 
+* **Unmanaged** `<versus>` **Managed**
+* Static `<versus>` Dynamic link
+***
+* Building **unmanaged** components with static link:
+    * NOT a unit, but two parts instead: _header_ + _obj_
+    * Need of a header file that describes the component content
+    * Different _builds_ for different architectures
+    * **Structural** modifications (new _header_) `=>` compilation + link
+    * **Behavioral** modifications `=>` link
+* Demo with an **unmanaged** `App` using a `Point`.
+  * _Static compilation_ (`gcc -c`) and _static link_ (`gcc`)
+* Demo with a **managed** `App` using a `Point`.
+  * **Jitter** (just-in-time compiler) - compiles IR to native code (e.g. x86, amd64, ppc) at runtime
+  * **Dynamic link** - `Point.class` on `App` compilation + link at runtime.
+  * **Lazy Load** - `Point.class` is loaded only when needed 
+
 ## <a name="aula-05">Lesson 05 -  Programming with Metadata</a>
+
+* Homework 02 resolution
+* Translating kotlin companion objects to Java
+* Java static _nested classes_ e.g. `class Person { static class Companion { .. }}` => `Person$Companion`
+* Java static constructor
+* Singleton design pattern
+* Private instance constructor to avoid new objects.
+* Translating kotlin extensions to Java.
+***
+* **Reflection**  _object oriented_ API for _metadata_
+***
+* `KClass` is representing a type in Kotlin, whereas `Class` is representing a type in JVM.
+* `KClass` `--- .java --->` `Class`
+* `Class` `---- .kotlin --->` `KClass`
+* `TypeName.class` - returns the `Class` corresponding to the type `TypeName`.
+* `refObject.getClass()` - returns the `Class` of the object referenced by `refObject`.
+***
+* Java Reflection API (`java.lang.reflect`): `Class`, `Member`, `Field`, `Executable`, `Constructor`, `Method` and `Parameter`.
+* Inspecting functions trough Reflection API
+* `Method` => `Class<?> getReturnType()`; `Parameter[] getParameters()`;
+* `Parameter` => `Class<?> getType()` - the declared type for the parameter represented by this `Parameter`.
+* `Field` => `Class<?> getType()` - the declared type for the field represented by this `Field`.
+* **NOTICE** do not mislead `getType()` with `getClass()`
+***
+* Invoking methods and creating instances:
+* `Method` => `Object invoke(Object obj, Object... args)` 
+  * Invokes the underlying method represented by this `Method` object,
+  on the specified object `obj` with the specified parameters `args`.
+* **Check if a method is static** - `Modifier.isStatic(m.getModifiers())`
+* `Constructor` => `T newInstance(Object... initargs)`
+  * Uses the constructor represented by this `Constructor` object to create and initialize
+  a new instance of the constructor's declaring class, with the specified parameters `initargs`.
+***
+* `ClassLoader` - class-loading capability exposed to the user programmer.
+  * `BootstrapClassLoader` - used to get the absolute basic system loaded—essentially `java.base`.
+  * `AppClassLoader` - loads the application classes in CLASSPATH.
+  * `UrlClassLoader` - loads classes and resources from a search path of URLs.
+* Example
+```java
+static Stream<Class<?>>listClassesInClasspath() throws IOException {
+    ClassLoader cl = ClassLoader.getSystemClassLoader();     // An AppClassLoader instance
+    return list(cl.getResources("")).stream()
+            .filter(url -> url.getProtocol().equals("file")) // Exclude jar files
+            .map(url -> new File(toURI(url)))
+            .flatMap(f -> f.isDirectory() ? stream(f.listFiles()) : Stream.of(f))
+            .filter(f -> f.getName().contains(".class"))
+            .map(f -> loadClass(cl, qualifiedName(f.getName())));
+}
+```
