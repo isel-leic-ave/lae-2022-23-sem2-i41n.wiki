@@ -4,8 +4,8 @@
 * _08-03-2022_ - [Lesson 03 - Kotlin to JVM](#aula-03)
 * _08-03-2022_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
 * _10-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
+* _15-03-2022_ - [Lesson 06 - Programming with Metadata](#aula-06)
 ---
-
 
 **Bibliography** - 
 [The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition):
@@ -158,3 +158,18 @@ static Stream<Class<?>>listClassesInClasspath() throws IOException {
             .map(f -> loadClass(cl, qualifiedName(f.getName())));
 }
 ```
+
+## <a name="aula-06">Lesson 06 - Programming with Metadata</a>
+
+* Homework 03 resolution
+***
+* Distinguishing between streams of `java.io` and `java.util.stream`.
+* `java.io` streams are related with implementations of `InputStream` and `OutputStream`.
+* `java.util.stream` provides abstractions on sequences and its operations like `filter`, `map`, `reduce`, etc.
+***
+* Type check, e.g. if `m` is compatible with `Method`: 
+  * `m instanceof Method` => `true` if `m` is an instance of the class `Method` or any inherited class.
+  * `m.getClass() == Method` => `true` if `m` has exactly the type `Method`.
+* `get<member>` _versus_ `getDeclared<member>` to get inaccessible members (e.g. `private`).
+* `setAccessible(boolean)` => to invoke inaccessible methods or constructors (e.g. `private`)
+
