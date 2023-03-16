@@ -5,6 +5,7 @@
 * _08-03-2022_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
 * _10-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 * _15-03-2022_ - [Lesson 06 - Programming with Metadata](#aula-06)
+* _15-03-2022_ - [Lesson 07 - Logger via reflection](#aula-07)
 ---
 
 **Bibliography** - 
