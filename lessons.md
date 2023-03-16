@@ -174,7 +174,7 @@ static Stream<Class<?>>listClassesInClasspath() throws IOException {
 * `get<member>` _versus_ `getDeclared<member>` to get inaccessible members (e.g. `private`).
 * `setAccessible(boolean)` => to invoke inaccessible methods or constructors (e.g. `private`)
 
-## <a name="aula-06">Lesson 07 - Logger via reflection</a>
+## <a name="aula-07">Lesson 07 - Logger via reflection</a>
 
 * Distinguishing the role of `App` _domain_ `--->` `Logger` _utility_.
 * Unit tests with sample domain `Student` and `Point`
