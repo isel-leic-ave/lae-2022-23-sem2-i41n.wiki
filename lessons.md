@@ -185,4 +185,4 @@ static Stream<Class<?>>listClassesInClasspath() throws IOException {
 * `logFields(Object target)`
 * `logProperties(Object target)` - for parameterless methods with `get` prefix and non void return type.
 ***
-<a href="https://yuml.me/edit/5d90361b"><img src="http://yuml.me/5d90361b.svg"></a>
+<a href="https://yuml.me/edit/7d21ae3a"><img src="http://yuml.me/7d21ae3a.svg"></a>
