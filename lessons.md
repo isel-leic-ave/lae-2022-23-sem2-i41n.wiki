@@ -173,3 +173,15 @@ static Stream<Class<?>>listClassesInClasspath() throws IOException {
 * `get<member>` _versus_ `getDeclared<member>` to get inaccessible members (e.g. `private`).
 * `setAccessible(boolean)` => to invoke inaccessible methods or constructors (e.g. `private`)
 
+## <a name="aula-06">Lesson 07 - Logger via reflection</a>
+
+* Distinguishing the role of `App` _domain_ `--->` `Logger` _utility_.
+* Unit tests with sample domain `Student` and `Point`
+* Simple `Logger` `--->` `Printer`
+* Decouple `Logger` _output_ into a `Printer` interface.
+* Implement `PrinterConsole` and `PrinterBuffer`.
+* Make `PrinterConsole` singleton.
+* `logFields(Object target)`
+* `logProperties(Object target)` - for parameterless methods with `get` prefix and non void return type.
+***
+<a href="https://yuml.me/edit/5d90361b"><img src="http://yuml.me/5d90361b.svg"></a>
