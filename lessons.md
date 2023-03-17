@@ -6,6 +6,7 @@
 * _10-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
 * _15-03-2022_ - [Lesson 06 - Programming with Metadata](#aula-06)
 * _15-03-2022_ - [Lesson 07 - Logger via reflection](#aula-07)
+* _17-03-2022_ - [Lesson 08 -  Logger and interface Getter and Annotations](#aula-08)
 ---
 
 **Bibliography** - 
@@ -186,3 +187,15 @@ static Stream<Class<?>>listClassesInClasspath() throws IOException {
 * `logProperties(Object target)` - for parameterless methods with `get` prefix and non void return type.
 ***
 <a href="https://yuml.me/edit/7d21ae3a"><img src="http://yuml.me/7d21ae3a.svg"></a>
+
+
+## <a name="aula-08">Lesson 08 -  Logger and interface Getter and Annotations</a>
+
+* Maintain _getters_ on `Map<Class<?>, List<Getter>>`
+* `interface Getter { void getAndPrint(target: Object) }`
+* Distinct implementations: `loadFieldGetters()`, `loadPropertyGetters()`, ...
+* [Annotations](https://docs.oracle.com/javase/tutorial/java/annotations/)
+* `isAnnotationPresent(Class<? extends Annotation> annotationClass)`
+* `getAnnotation(Class<T> annotationClass)`
+* [`Retention`](https://docs.oracle.com/javase/specs/jls/se18/html/jls-9.html#jls-9.6.4.2)
+* `@NonLog` and `AltName(name="<alternate name>"`
