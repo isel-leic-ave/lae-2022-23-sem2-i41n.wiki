@@ -64,7 +64,7 @@
 * **Members** may be: _Fields_, _Constructors_ or _Methods_.
 * Constructor is a function with name `"<init>"` returning `void`.
 * Using `javap -p Student.class` to inspect metadata
-* Using `javap -c -p AppKt.class` to inspect metadata and bytecodes definition of data class `Point`
+* Using `javap -c -p AppKt.class` to inspect metadata and bytecode definition of data class `Point`
 * Analyzing kotin properties in Java.
 * **There are NO properties in Java Type System**.
 * A Kotlin property may generate: 
@@ -76,7 +76,7 @@
 * bytecode `invokevirtual` to call e.g. `getNr()` and `print()`
 ***
 * **Component** - Reusable software unit, with:
-  * IR - code in _intermediate representation_ (e.g. bytecodes, IL, other)
+  * IR - code in _intermediate representation_ (e.g. bytecode, IL, other)
   * Metadata - auto description
   * Ready to use `=>` does not require static compilation.
   * API `=>` conforms to a public interface.
@@ -88,7 +88,7 @@
   * Provider - provides a component with a well-known API (e.g. `Point`)
   * Client - uses the component from a provider to build an Application, or another component (e.g. `App`).
 * Managed Runtime:
-  * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecodes)
+  * Software components = Metadata + IR (_intermediate representation_) (e.g. bytecode)
   * Interoperability supported at bytecode and metadata level e.g. Java <> Kotlin 
   * Portability - Compile once and run everywhere with VM, e.g. JRE.
   * Jitter - Just-in-time compiler
@@ -317,10 +317,10 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 
 ## <a name="aula-14b">Lesson 14 -  Bytecode</a>
 
-* **Reference Types** are _instantiated_ in bytecodes with:
+* **Reference Types** are _instantiated_ in bytecode with:
   * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
   * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
-* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecodes:
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecode:
 ```
 new           #8   // class Student
 dup                // duplicates the value on top of the stack
