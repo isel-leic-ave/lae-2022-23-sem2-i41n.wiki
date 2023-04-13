@@ -13,6 +13,9 @@
 * _27-03-2022_ - Lesson 12 - Lab 3 - Assignment 1
 * _27-03-2022_ - Lesson 13 - Lab 4 - Assignment 1
 * _05-04-2022_ - [Lesson 14 -  Reflection Exercises](#aula-14)
+* _12-04-2022_ - [Lesson 14 -  Bytecode](#aula-14b)
+* _12-04-2022_ - [Lesson 15 - Benchmarking](#aula-15)
+
 ---
 
 **Bibliography** - 
@@ -23,6 +26,13 @@
 * 4.2 - Class loaders
 * 4.3 - Examining class files
 * 4.5 - Reflection
+***
+* 4.5 - Bytecode
+* 7.1 - Performance terminology: Some basic definitions
+* 7.2 - A pragmatic approach to performance analysis
+* 7.3 - What went wrong? Why do we have to care?
+* 7.4 - Why is Java performance tuning hard?
+
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
@@ -305,3 +315,61 @@ assertTrue { cmp.compare(p4, p5) < 0 } // 11000 is < 17000
 </tr>
 </table>
 
+## <a name="aula-14b">Lesson 14 -  Bytecode</a>
+
+* **Reference Types** are _instantiated_ in bytecodes with:
+  * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
+  * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecodes:
+```
+new           #8   // class Student
+dup                // duplicates the value on top of the stack
+...                // One load (push) for each parameter of <init> (constructor)
+invokespecial #14  // Method Student."<init>"
+```
+* `invokestatic` - no `this`required
+* `invokespecial` - static dispatch (i.e. non polymorphic)
+* `invokevirtual` - dynamic dispatch (i.e. polymorphic)
+* `invokeinterface` - dynamic dispatch (i.e. polymorphic) for interface methods
+* Constant Pool
+* 16-bit index into the constant pool
+* Load and store opcodes
+* Shortcut opcode forms
+* Arithmetic
+* Execution Flow
+
+## <a name="aula-15">Lesson 15 - Benchmarking</a>
+
+* Benchmark - assess the relative performance
+* Benchmark **!=** Unit Tests
+* A naif approach - direct measurement, e.g.
+  * `measureTimeMillis {  logger.log(Student(...)) }.also { println("logger.log() took $it millis"); }`
+* Some Problems: 
+  1. Mixing domain instantiation (i.e. `Student`) with operation execution `logger.log()`.
+  1. First execution includes Jitter overhead and misses optimizations.
+  1. Milliseconds could not be accurate  enough.
+  1. IO may be orders of magnitude slower than `log` operation itself
+  1. IDE (e.g. InteliJ) may induce other overheads.
+  1. Absolute results in milliseconds may vary on different hardware environments. 
+  1. `System.currentTimeMillis()` includes a System call with implicit overhead.
+  1. Garbage Collector may degrade performance  
+* Minimize side effects: 
+  1. Remove domain instantiation from operation measurement 
+  1. Include warm-up => Optimizations may improve performance 
+  1. Measure the total execution of several iterations rather than several measurements of single executions.
+  1. Avoid IO => Mocking IO 
+  1. Avoid extra tools such as IDE (e.g. InteliJ), gradle, or other => run directly on VM (e.g. `java`)
+  1. Baseline => How much can we improve performance?
+  1. _same as 3._
+  1. GC => Run several iterations and discard most divergent results.
+* JMH - Java Microbenchmark Harness.
+* Benchmark tests annotated with `@Benchmark`.
+* [JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin)
+* `gradlew jmhJar`
+* `java -jar <path to JAR> -f 1 -wi 4 -i 4 -w 2 -r 2 -tu ms`:
+  * `-f` - forks
+  * `-wi` - warm-up iterations
+  * `-i` - iterations
+  * `-w` - each warm-up iteration duration
+  * `-r` - each iteration duration
+  * `-tu` - time unit

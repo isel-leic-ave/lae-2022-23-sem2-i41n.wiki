@@ -33,3 +33,7 @@ every parameterless method with return type different of `void.class`.
 Solve the issue in the program of lesson 6 that throws the exception: `NoSuchMethodException: com.squareup.javapoet.FieldSpec.<init>()`.
 
 Modify `App.printCallParameterlessMethod` to invoke instance methods only for classes with a parameterless constructor.
+
+## Homework 05 - Bytecode (_12-4-2023_)
+
+Write in Java the equivalent to function `bar` defined in `Foo.class` of `lesson14-bytecode-hw`.
