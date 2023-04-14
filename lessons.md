@@ -15,6 +15,7 @@
 * _05-04-2022_ - [Lesson 14 -  Reflection Exercises](#aula-14)
 * _12-04-2022_ - [Lesson 14 -  Bytecode](#aula-14b)
 * _12-04-2022_ - [Lesson 15 - Benchmarking](#aula-15)
+* _14-04-2022_ - [Lesson 16 -  Meta-programming and Cojen Maker](#aula-16)
 
 ---
 
@@ -373,3 +374,11 @@ invokespecial #14  // Method Student."<init>"
   * `-w` - each warm-up iteration duration
   * `-r` - each iteration duration
   * `-tu` - time unit
+
+
+## <a name="aula-16">Lesson 16 -  Meta-programming and Cojen Maker</a>
+
+* Introduction to Metaprograming and dynamic code generation;
+* Cojen Maker API: `ClassMaker`, `MethodMaker`, `FieldMaker`
+* `finish(): Class`, `finishTo(OutputStream)`
+* Auxiliary function `printBytecodes(bytes: ByteArray)` of `autorouter` test project.

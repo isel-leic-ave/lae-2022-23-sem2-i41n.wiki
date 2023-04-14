@@ -37,3 +37,10 @@ Modify `App.printCallParameterlessMethod` to invoke instance methods only for cl
 ## Homework 05 - Bytecode (_12-4-2023_)
 
 Write in Java the equivalent to function `bar` defined in `Foo.class` of `lesson14-bytecode-hw`.
+
+
+## Homework 06 - Cojen Maker (_14-4-2023_)
+
+Replace the reflect invocation to `mul` in `lesson15-cojen-maker` with an interface call.
+To that end, make `MyDynamicType` implement an interface with a method `int mul(int)`and
+then you may cast `target` to your interface and call `mull` directly.
