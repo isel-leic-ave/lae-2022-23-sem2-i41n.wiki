@@ -386,6 +386,9 @@ invokespecial #14  // Method Student."<init>"
 * `finish(): Class`, `finishTo(OutputStream)`
 * Auxiliary function `printBytecodes(bytes: ByteArray)` of `autorouter` test project.
 
+
+<a href="isel-LAE-2023-week6-meta-programming.pdf"><img src="isel-LAE-2023-week6-meta-programming.gif" width="300"></a>
+
 ## <a name="aula-17">Lesson 17 - LoggerDynamic with Cojen Maker</a>
 
 * `Logger` refactoring with a base type `AbstractLogger` extended by every logger approach: _baseline_, _reflect_ or _dynamic_.
