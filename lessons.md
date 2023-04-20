@@ -16,6 +16,9 @@
 * _12-04-2022_ - [Lesson 14 -  Bytecode](#aula-14b)
 * _12-04-2022_ - [Lesson 15 - Benchmarking](#aula-15)
 * _14-04-2022_ - [Lesson 16 -  Meta-programming and Cojen Maker](#aula-16)
+* _19-04-2022_ - [Lesson 17 - LoggerDynamic](#aula-17)
+* _19-04-2022_ - [Lesson 18 - Benchmarking](#aula-18)
+* _21-04-2022_ - Lesson 19 - Lab 5 - Assignment 2
 
 ---
 
@@ -382,3 +385,17 @@ invokespecial #14  // Method Student."<init>"
 * Cojen Maker API: `ClassMaker`, `MethodMaker`, `FieldMaker`
 * `finish(): Class`, `finishTo(OutputStream)`
 * Auxiliary function `printBytecodes(bytes: ByteArray)` of `autorouter` test project.
+
+## <a name="aula-17">Lesson 17 - LoggerDynamic with Cojen Maker</a>
+
+* `Logger` refactoring with a base type `AbstractLogger` extended by every logger approach: _baseline_, _reflect_ or _dynamic_.
+* Implementing a dynamic builder for a logger using Cojen Maker:
+  * `ClassMaker buildLoggerDynamicForProperties(Class<?> domain)`
+
+## <a name="aula-18">Lesson 18 - Benchmarking</a>
+
+* Saving from the dead-code elimination.
+* JMH `Blackhole` -  _"consumes" the values, conceiving **no** information to JIT whether the value is actually used afterwards._ 
+* JMH API: `@Setup`, `@Param`, `@State`
+* Comparing performance between: _baseline_, _reflect_ or _dynamic_.
+
