@@ -19,6 +19,9 @@
 * _19-04-2022_ - [Lesson 17 - LoggerDynamic](#aula-17)
 * _19-04-2022_ - [Lesson 18 - Benchmarking](#aula-18)
 * _21-04-2022_ - Lesson 19 - Lab 5 - Assignment 2
+* _26-04-2022_ - Lesson 20 - Lab 6 - Assignment 2
+* _26-04-2022_ - Lesson 21 - Lab 7 - Assignment 2
+* _28-04-2022_ - [Lesson 22 - Boxing Unboxing](#aula-22)
 
 ---
 
@@ -402,3 +405,25 @@ invokespecial #14  // Method Student."<init>"
 * JMH API: `@Setup`, `@Param`, `@State`
 * Comparing performance between: _baseline_, _reflect_ or _dynamic_.
 
+## <a name="aula-22">Lesson 22 - Boxing Unboxing</a>
+
+* _Casting_ between reference types: 
+  * upcasting in bytecodes it is only copying references, e.g. `aload_0` and `astore_1`
+  * downcasting includes `checkcast` bytecode
+* `checkcast` checks for compatibility (i.e. same type or subtype).
+* `checkcast` throws `ClassCastException` on unsuccess, otherwise leaves the object's
+reference on top of the stack.
+***
+* Primitive `<->` Reference: _boxing_ or _unboxing_:
+  * There is no specific JVM bytecode for these conversions.
+  * Supported in JVM through auxiliary functions (i.e. `valueOf()` and `<type>Value()`)
+    of _Wrapper_ classes.
+* Primitive Type `->` Reference: _boxing_ through `<Wrapper Type>.valueOf(primitive)`
+  * e.g. `fun boxing(nr: Int) : Any { return nr }`
+* Reference Type `->` Primitive: _unboxing_ through `<Wrapper>.<primitive>Value()`
+  * e.g. `fun unboxing(nr: Int?) : Int { return nr ?: throw Exception("Null not supported for primitive Int!") }`
+
+|Types|Java|Kotlin|
+|----|----|---|
+|Value|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
+|Reference|`Integer`, `Long`, `Double`, ...| `Int?`, `Long?`, `Double?`, ...|
