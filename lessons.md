@@ -25,7 +25,7 @@
 * _26-04-2022_ - Lesson 23 - Lab 8 - Assignment 2
 * _26-04-2022_ - Lesson 24 - Lab 9 - Assignment 2
 * _05-05-2022_ - [Lesson 25 - Garbage Collector](#aula-25)
-
+* _10-05-2022_ - [Lesson 26 - Sequences](#aula-26)
 
 ---
 
