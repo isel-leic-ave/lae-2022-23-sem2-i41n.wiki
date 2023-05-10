@@ -22,6 +22,10 @@
 * _26-04-2022_ - Lesson 20 - Lab 6 - Assignment 2
 * _26-04-2022_ - Lesson 21 - Lab 7 - Assignment 2
 * _28-04-2022_ - [Lesson 22 - Boxing Unboxing](#aula-22)
+* _26-04-2022_ - Lesson 23 - Lab 8 - Assignment 2
+* _26-04-2022_ - Lesson 24 - Lab 9 - Assignment 2
+* _05-05-2022_ - [Lesson 25 - Garbage Collector](#aula-25)
+
 
 ---
 
@@ -427,3 +431,62 @@ reference on top of the stack.
 |----|----|---|
 |Value|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
 |Reference|`Integer`, `Long`, `Double`, ...| `Int?`, `Long?`, `Double?`, ...|
+
+## <a name="aula-25">Lesson 25 - Garbage Collector</a>
+
+* Local values in Stack `<versus>` Objects in Heap.
+* Local variables managed on stack \<_versus_\> Objects managed on Heap by _Garbage Collector_
+  * _Stack frame_ on function's execution => cleaned on function completion, including local variables.
+  * Unreachable objects are candidates for _Garbage Collector_
+* Object's **layout** and _header_ (containing type information):
+  * _header_ is useful for operations such as `obj::class` (`<=>` `obj.getClass()` in Java)
+* [_Garbage Collection_](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html#t2) - "_process of looking at **heap memory**, identifying which objects are **in use** and which are not, and deleting the **unused** objects._"
+* Unused object, or _unreferenced_ object.
+* In use object, or a _referenced_ object:
+  * "_some part of your program still maintains a pointer to that object._"
+  * Referenced by a _root_ or belongs to a graph with a _root_ reference.
+  * _root reference_: 
+    * _Local_ variables - stored in the stack of a thread.
+    * _Static_ variables - belong to  the class type stored in _permanent_ generation.
+* GC basic process: 1. _Marking_ and 2. _Deletion_.
+* _Deletion_ approaches:
+  * Normal Deletion => holds a list to free spaces. !! memory allocation slower !!
+  *  Deletion with _Compacting_ => move referenced objects together ++ makes new memory allocation faster !!! longer garbage collection time !!!
+* _Generational Garbage Collection_:
+  * Most objects are short lived => GC is more effective in younger generations.
+  * Enhance the performance
+* [JVM Generations](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html#t3):
+  * _Young Generation_ is where all new objects are allocated and aged.
+  * _Old Generation_ is used to store long surviving objects.
+  * _Permanent generation_ contains metadata, classes and methods.
+* "_Stop the World_" events:
+  * _minor garbage collection_ - collects the _young generation_.
+  * _major garbage collection_ - collects the _old generation_.
+* _Young Generation_ process: Eden, Survivor Space 0 and Survivor Space 1.
+
+## <a name="aula-26">Lesson 26 - Sequences</a>
+
+* Distinguishing between: 
+  * General-purpose language, e.g. Kotlin, Java C#,
+  * Domain-specific languages, e.g. SQL, Jetpack Compose, Linq, 
+* E.g. SQL for relational data, e.g. `SELECT COUNT (DISTINCT ...) FROM ... WHERE ...`
+* E.g. Jetpack Compose `application { Window { MaterialTheme { ... } Column {... } } }`
+* E.g. Linq `from s in studentList group s by s.StandardID into sg select new { sg.Key, sg };`
+* [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
+  "_organize some computation as a sequence of operations which compose by taking
+  a collection as output of one operation and feeding it into the next._"
+  * e.g. **method chaining**: `sudents.filter(...).map(...).distinct(...).count()`
+  * e.g. **nested function**: `count(distinct( map (... filter (...))))`
+* Collection pipeline: 
+  * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
+  * May have many _intermediate operations_.
+  * After the _terminal operation_ we cannot chain any  intermediate operation.
+***
+* **Query Example**: `From a students listing select the first surname starting with letter A of a student with number greater than 47000`.
+* Divide and reorder requirements:
+  * `From a students listing...` - _data source_
+  * `... of a student with number greater than 47000` - - _intermediate operation_
+  * `... surname ...` - _intermediate operation_
+  * `... starting with letter A... ` - - _intermediate operation_
+  * `... select the first...` - _terminal operation_
+
