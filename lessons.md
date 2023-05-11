@@ -26,6 +26,7 @@
 * _26-04-2022_ - Lesson 24 - Lab 9 - Assignment 2
 * _05-05-2022_ - [Lesson 25 - Garbage Collector](#aula-25)
 * _10-05-2022_ - [Lesson 26 - Sequences](#aula-26)
+* _10-05-2022_ - [Lesson 27 - yield](#aula-27)
 
 ---
 
@@ -475,7 +476,7 @@ reference on top of the stack.
 * [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
   "_organize some computation as a sequence of operations which compose by taking
   a collection as output of one operation and feeding it into the next._"
-  * e.g. **method chaining**: `sudents.filter(...).map(...).distinct(...).count()`
+  * e.g. **method chaining**: `students.filter(...).map(...).distinct(...).count()`
   * e.g. **nested function**: `count(distinct( map (... filter (...))))`
 * Collection pipeline: 
   * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
@@ -489,4 +490,16 @@ reference on top of the stack.
   * `... surname ...` - _intermediate operation_
   * `... starting with letter A... ` - - _intermediate operation_
   * `... select the first...` - _terminal operation_
+***
+* Kotlin 2 distinct APIs for _collections pipeline_: Iterable _versus_ Sequences
+* Collections are _eager_ with horizontal processing
+* Sequences are _lazy_ with vertical processing and can be infinite.
+* Marble diagrams.
+* Implementing `convert` and `where` equivalent to the **eager** version of `map` and `filter`.
 
+## <a name="aula-27">Lesson 27 - yield</a>
+
+* Implementing `convert` and `where` equivalent to the **lazy** version of `map` and `filter`.
+* Implementing lazy iterators `SequenceConvert` and `SequenceFilter`
+* [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
+* `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and suspends until the next value is requested.

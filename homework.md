@@ -44,3 +44,29 @@ Write in Java the equivalent to function `bar` defined in `Foo.class` of `lesson
 Replace the reflect invocation to `mul` in `lesson15-cojen-maker` with an interface call.
 To that end, make `MyDynamicType` implement an interface with a method `int mul(int)`and
 then you may cast `target` to your interface and call `mull` directly.
+
+
+## Homework 07 - Lazy sequence operation `concat()` (_11-5-2022_)
+
+Given the eager implementation of `concat()`, implement a new extension
+function:
+
+1. `concatLazy()` that returns a lazy implementation of `Sequence<T>`
+
+2. `concat()` that returns a lazy implementation of `Sequence<T>` taking
+   advantage of the auxiliary kotlin function
+   [`sequence`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/sequence.html)
+
+[Example of a unit test using `concat`](https://github.com/isel-leic-ave/lae-2022-23-sem2-i41n/blob/main/lesson26-sequences/src/test/kotlin/pt/isel/QueriesTest.kt#L105)
+
+```kotlin
+/**
+ * Eager implementation of concat for Iterable sequences.
+ */
+fun <T> Iterable<T>.concat(other: Iterable<T>): Iterable<T> {
+    val res = mutableListOf<T>()
+    for (item in this) { res.add(item) }
+    for (item in other) { res.add(item) }
+    return res
+}
+```
