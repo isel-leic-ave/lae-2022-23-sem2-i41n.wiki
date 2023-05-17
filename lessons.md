@@ -27,6 +27,9 @@
 * _05-05-2022_ - [Lesson 25 - Garbage Collector](#aula-25)
 * _10-05-2022_ - [Lesson 26 - Sequences](#aula-26)
 * _10-05-2022_ - [Lesson 27 - yield](#aula-27)
+* _12-05-2022_ - [Lesson 28 - Closeable](#aula-28)
+* _17-05-2022_ - [Lesson 29 - Exercises with lazy sequences](#aula-29)
+* _17-05-2022_ - [Lesson 30 - Generics and Type Erasure](#aula-30)
 
 ---
 
@@ -503,3 +506,29 @@ reference on top of the stack.
 * Implementing lazy iterators `SequenceConvert` and `SequenceFilter`
 * [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
 * `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and suspends until the next value is requested.
+
+## <a name="aula-28">Lesson 28 - Closeable</a>
+
+* [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
+* A _resource_ is an object that must be _closed_ after use.
+* [Kotlin `use{}` extension](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/use.html)
+* [`Cleaner`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/Cleaner.html) - manage cleaning actions.
+   * `public Cleanable register(Object obj, Runnable action)` - Registers an object and a cleaning action, i.e. `Runnable`
+   * `Cleanable` has a single method `clean()` that runs the cleaning action and unregisters the cleanable.
+*  Explicitly invoke the `clean()` method when the object is closed or no longer needed.
+*  If the `close()` method is not called, the cleaning action is called by the `Cleaner`.
+
+## <a name="aula-29">Lesson 29 - Exercises with lazy sequences</a>
+
+1. `fun <T> Sequence<T>.concat(other: Sequence<T>) = Sequence<T>`
+2. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>`
+3. `fun <T> Sequence<T>.window(size: Int) = Sequence<Sequence<T>>`
+
+## <a name="aula-30">Lesson 30 - Generics and Type Erasure</a>
+
+* _Type Erasure_:
+  * Replace all type parameters in generic types with their bounds or `Object`
+  * Insert type casts (i.e. bytecode `checkcast`) if necessary to preserve type safety.
+* _Type Erasure_ and the need of parameter `destination: KClass<T>`
+* Inline functions and [Reified type parameters](https://kotlinlang.org/docs/inline-functions.html#reified-type-parameters)
+  to allow the use of `T::class`
