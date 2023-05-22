@@ -1,35 +1,37 @@
 **Lessons:**
-* _01-03-2022_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _03-03-2022_ - [Lesson 02 - Java Type System, Components and Metadata](#aula-02)
-* _08-03-2022_ - [Lesson 03 - Kotlin to JVM](#aula-03)
-* _08-03-2022_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
-* _10-03-2022_ - [Lesson 05 - Programming with Metadata](#aula-05)
-* _15-03-2022_ - [Lesson 06 - Programming with Metadata](#aula-06)
-* _15-03-2022_ - [Lesson 07 - Logger via reflection](#aula-07)
-* _17-03-2022_ - [Lesson 08 -  Logger and interface Getter and Annotations](#aula-08)
-* _22-03-2022_ - Lesson 09 - Lab 1 - Assignment 1
-* _22-03-2022_ - Lesson 10 - Lab 2 - Assignment 1
-* _24-03-2022_ - [Lesson 11 - Logger and Annotations with Class parameter](#aula-11)
-* _27-03-2022_ - Lesson 12 - Lab 3 - Assignment 1
-* _27-03-2022_ - Lesson 13 - Lab 4 - Assignment 1
-* _05-04-2022_ - [Lesson 14 -  Reflection Exercises](#aula-14)
-* _12-04-2022_ - [Lesson 14 -  Bytecode](#aula-14b)
-* _12-04-2022_ - [Lesson 15 - Benchmarking](#aula-15)
-* _14-04-2022_ - [Lesson 16 -  Meta-programming and Cojen Maker](#aula-16)
-* _19-04-2022_ - [Lesson 17 - LoggerDynamic](#aula-17)
-* _19-04-2022_ - [Lesson 18 - Benchmarking](#aula-18)
-* _21-04-2022_ - Lesson 19 - Lab 5 - Assignment 2
-* _26-04-2022_ - Lesson 20 - Lab 6 - Assignment 2
-* _26-04-2022_ - Lesson 21 - Lab 7 - Assignment 2
-* _28-04-2022_ - [Lesson 22 - Boxing Unboxing](#aula-22)
-* _26-04-2022_ - Lesson 23 - Lab 8 - Assignment 2
-* _26-04-2022_ - Lesson 24 - Lab 9 - Assignment 2
-* _05-05-2022_ - [Lesson 25 - Garbage Collector](#aula-25)
-* _10-05-2022_ - [Lesson 26 - Sequences](#aula-26)
-* _10-05-2022_ - [Lesson 27 - yield](#aula-27)
-* _12-05-2022_ - [Lesson 28 - Closeable](#aula-28)
-* _17-05-2022_ - [Lesson 29 - Exercises with lazy sequences](#aula-29)
-* _17-05-2022_ - [Lesson 30 - Generics and Type Erasure](#aula-30)
+* _01-03-2023_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
+* _03-03-2023_ - [Lesson 02 - Java Type System, Components and Metadata](#aula-02)
+* _08-03-2023_ - [Lesson 03 - Kotlin to JVM](#aula-03)
+* _08-03-2023_ - [Lesson 04 - Unmanaged versus Managed](#aula-04)
+* _10-03-2023_ - [Lesson 05 - Programming with Metadata](#aula-05)
+* _15-03-2023_ - [Lesson 06 - Programming with Metadata](#aula-06)
+* _15-03-2023_ - [Lesson 07 - Logger via reflection](#aula-07)
+* _17-03-2023_ - [Lesson 08 -  Logger and interface Getter and Annotations](#aula-08)
+* _22-03-2023_ - Lesson 09 - Lab 1 - Assignment 1
+* _22-03-2023_ - Lesson 10 - Lab 2 - Assignment 1
+* _24-03-2023_ - [Lesson 11 - Logger and Annotations with Class parameter](#aula-11)
+* _27-03-2023_ - Lesson 12 - Lab 3 - Assignment 1
+* _27-03-2023_ - Lesson 13 - Lab 4 - Assignment 1
+* _05-04-2023_ - [Lesson 14 -  Reflection Exercises](#aula-14)
+* _12-04-2023_ - [Lesson 14 -  Bytecode](#aula-14b)
+* _12-04-2023_ - [Lesson 15 - Benchmarking](#aula-15)
+* _14-04-2023_ - [Lesson 16 -  Meta-programming and Cojen Maker](#aula-16)
+* _19-04-2023_ - [Lesson 17 - LoggerDynamic](#aula-17)
+* _19-04-2023_ - [Lesson 18 - Benchmarking](#aula-18)
+* _21-04-2023_ - Lesson 19 - Lab 5 - Assignment 2
+* _26-04-2023_ - Lesson 20 - Lab 6 - Assignment 2
+* _26-04-2023_ - Lesson 21 - Lab 7 - Assignment 2
+* _28-04-2023_ - [Lesson 22 - Boxing Unboxing](#aula-22)
+* _26-04-2023_ - Lesson 23 - Lab 8 - Assignment 2
+* _26-04-2023_ - Lesson 24 - Lab 9 - Assignment 2
+* _05-05-2023_ - [Lesson 25 - Garbage Collector](#aula-25)
+* _10-05-2023_ - [Lesson 26 - Sequences](#aula-26)
+* _10-05-2023_ - [Lesson 27 - yield](#aula-27)
+* _12-05-2023_ - [Lesson 28 - Closeable](#aula-28)
+* _17-05-2023_ - [Lesson 29 - Exercises with lazy sequences](#aula-29)
+* _17-05-2023_ - [Lesson 30 - Generics and Type Erasure](#aula-30)
+* _19-05-2023_ - Lesson 31 - Lab 10 - Assignment 3
+
 
 ---
 
@@ -37,6 +39,7 @@
 [The Well-Grounded Java Developer, Second Edition](https://www.manning.com/books/the-well-grounded-java-developer-second-edition):
 * 1.1 - The language and the platform
 * 1.2 - The new Java release model
+* 9,6 - Java interoperability
 * 4.1 - Class loading and class objects
 * 4.2 - Class loaders
 * 4.3 - Examining class files
@@ -47,7 +50,10 @@
 * 7.2 - A pragmatic approach to performance analysis
 * 7.3 - What went wrong? Why do we have to care?
 * 7.4 - Why is Java performance tuning hard?
-
+* 7.5 - Garbage collection
+***
+* 15.3.7 - Sequences
+* 16.3 - Under the hood with Kotlin coroutines
 
 ## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
 
